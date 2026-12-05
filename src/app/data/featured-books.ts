@@ -1,0 +1,206 @@
+import type { Book } from '../models/book';
+
+export const featuredBooks: Book[] = [
+  {
+    id: 1,
+    title: 'La biblioteca de la medianoche',
+    author: 'Matt Haig',
+    genre: 'Literatura',
+    price: 24,
+    discount: 20,
+    isbn: '9780525559474',
+    rating: '4.8',
+    pages: 336,
+    year: 2020,
+    description:
+      'Entre la vida y la muerte existe una biblioteca infinita. En sus estantes, cada libro ofrece la oportunidad de probar otra vida que podrías haber vivido. Una historia luminosa sobre las segundas oportunidades y todo lo que hace que valga la pena vivir.',
+    authorBio:
+      'Matt Haig es un escritor británico de novelas y ensayos, conocido por combinar imaginación, sensibilidad y reflexiones sobre la salud mental.',
+    accent: '#d7c5e8',
+    tag: 'Favorito',
+  },
+  {
+    id: 2,
+    title: 'Antes de diciembre',
+    author: 'Joana Marcús',
+    genre: 'Romance',
+    price: 22,
+    isbn: '9788408249213',
+    rating: '4.7',
+    pages: 496,
+    year: 2021,
+    description:
+      'Jenna Brown comienza su primer año lejos de casa con un acuerdo que parece sencillo: una relación abierta hasta diciembre. Pero algunas decisiones del corazón no siguen las reglas.',
+    authorBio:
+      'Joana Marcús es una autora española de literatura juvenil que se dio a conocer compartiendo sus historias en plataformas digitales.',
+    accent: '#f5c0cf',
+  },
+  {
+    id: 3,
+    title: 'Los siete maridos de Evelyn Hugo',
+    author: 'Taylor Jenkins Reid',
+    genre: 'Literatura',
+    price: 26,
+    discount: 15,
+    isbn: '9781501161933',
+    rating: '4.9',
+    pages: 400,
+    year: 2017,
+    description:
+      'La legendaria estrella de Hollywood Evelyn Hugo finalmente está lista para contar la verdad sobre su vida glamurosa y sus siete matrimonios. Una historia sobre ambición, amor y el precio de la fama.',
+    authorBio:
+      'Taylor Jenkins Reid es autora estadounidense de novelas contemporáneas, muchas de ellas convertidas en éxitos internacionales.',
+    accent: '#ecc8a8',
+    tag: 'Más vendido',
+  },
+  {
+    id: 4,
+    title: 'El principito',
+    author: 'Antoine de Saint-Exupéry',
+    genre: 'Clásicos',
+    price: 14,
+    isbn: '9780156012195',
+    rating: '4.9',
+    pages: 96,
+    year: 1943,
+    description:
+      'Un piloto perdido en el desierto conoce a un pequeño príncipe que viaja de planeta en planeta. Un relato poético sobre la amistad, la curiosidad y las cosas esenciales.',
+    authorBio:
+      'Antoine de Saint-Exupéry fue un escritor y aviador francés. Sus experiencias como piloto inspiraron gran parte de su obra.',
+    accent: '#c5d9ef',
+  },
+  {
+    id: 5,
+    title: 'Una corte de rosas y espinas',
+    author: 'Sarah J. Maas',
+    genre: 'Fantasía',
+    price: 28,
+    discount: 10,
+    isbn: '9781639730196',
+    rating: '4.8',
+    pages: 432,
+    year: 2015,
+    description:
+      'Tras matar a un lobo en el bosque, Feyre es llevada a una tierra mágica donde descubre que su captor no es lo que parece. Un mundo de magia, peligro y un amor inesperado.',
+    authorBio:
+      'Sarah J. Maas es una autora estadounidense de fantasía y literatura juvenil, creadora de varias series superventas.',
+    accent: '#d2c5b7',
+  },
+  {
+    id: 6,
+    title: 'El mapa de los anhelos',
+    author: 'Alice Kellen',
+    genre: 'Romance',
+    price: 23,
+    isbn: '9788408259855',
+    rating: '4.6',
+    pages: 496,
+    year: 2022,
+    description:
+      'Grace recibe un mapa muy especial creado para ayudarla a vivir. Cada paso la conduce a nuevas preguntas, emociones y personas que transformarán su camino.',
+    authorBio:
+      'Alice Kellen es una escritora española de novela romántica contemporánea. Sus historias exploran los vínculos y las segundas oportunidades.',
+    accent: '#e9bdc7',
+  },
+  {
+    id: 7,
+    title: 'El poder del ahora',
+    author: 'Eckhart Tolle',
+    genre: 'Psicología',
+    price: 20,
+    discount: 12,
+    isbn: '9781577314806',
+    rating: '4.7',
+    pages: 256,
+    year: 1997,
+    description:
+      'Una invitación a descubrir cómo vivir plenamente el momento presente y liberarse de los patrones de pensamiento que generan sufrimiento.',
+    authorBio:
+      'Eckhart Tolle es un maestro espiritual y autor alemán-canadiense, reconocido por sus libros sobre conciencia y presencia.',
+    accent: '#c3d8cb',
+    tag: 'En oferta',
+  },
+  {
+    id: 8,
+    title: 'Boulevard',
+    author: 'Flor M. Salvador',
+    genre: 'Romance',
+    price: 19,
+    isbn: '9786070773037',
+    rating: '4.5',
+    pages: 336,
+    year: 2020,
+    description:
+      'Luke y Hasley se encuentran por casualidad y construyen juntos una historia intensa. Una novela juvenil sobre el amor, los límites y aprender a soltar.',
+    authorBio:
+      'Flor M. Salvador es una escritora mexicana de novelas juveniles y románticas que comenzó a publicar sus historias en línea.',
+    accent: '#c5d1e4',
+  },
+  {
+    id: 9,
+    title: 'Los cuatro acuerdos',
+    author: 'Don Miguel Ruiz',
+    genre: 'Psicología',
+    price: 17,
+    isbn: '9781878424310',
+    rating: '4.6',
+    pages: 160,
+    year: 1997,
+    description:
+      'Una guía práctica basada en la sabiduría tolteca que propone cuatro principios para encontrar libertad personal, paz y felicidad.',
+    authorBio:
+      'Don Miguel Ruiz es un autor mexicano conocido por acercar la sabiduría tolteca a lectores de todo el mundo.',
+    accent: '#c9d5c2',
+  },
+  {
+    id: 10,
+    title: 'Harry Potter y la piedra filosofal',
+    author: 'J. K. Rowling',
+    genre: 'Fantasía',
+    price: 25,
+    isbn: '9780590353427',
+    rating: '4.9',
+    pages: 320,
+    year: 1997,
+    description:
+      'En su cumpleaños número once, Harry descubre que es un mago y empieza una aventura extraordinaria en el Colegio Hogwarts de Magia y Hechicería.',
+    authorBio:
+      'J. K. Rowling es una autora británica conocida por crear el universo de Harry Potter, una de las sagas literarias más leídas del mundo.',
+    accent: '#c7d1e8',
+    tag: 'Clásico moderno',
+  },
+  {
+    id: 11,
+    title: 'El psicoanalista',
+    author: 'John Katzenbach',
+    genre: 'Misterio',
+    price: 21,
+    discount: 15,
+    isbn: '9780345433688',
+    rating: '4.7',
+    pages: 528,
+    year: 2002,
+    description:
+      'El psiquiatra Frederick Starks recibe una carta anónima que convierte su vida en un juego mortal. Para sobrevivir deberá resolver quién lo acecha y por qué.',
+    authorBio:
+      'John Katzenbach es un escritor y periodista estadounidense, reconocido por sus novelas de suspense psicológico.',
+    accent: '#c8cbd4',
+  },
+  {
+    id: 12,
+    title: 'Cien años de soledad',
+    author: 'Gabriel García Márquez',
+    genre: 'Clásicos',
+    price: 24,
+    isbn: '9780060883287',
+    rating: '4.8',
+    pages: 417,
+    year: 1967,
+    description:
+      'La fascinante historia de siete generaciones de la familia Buendía en el mítico pueblo de Macondo. Una obra maestra sobre la memoria, el amor y el paso del tiempo.',
+    authorBio:
+      'Gabriel García Márquez fue un escritor y periodista colombiano, ganador del Premio Nobel de Literatura en 1982 y una figura esencial del realismo mágico.',
+    accent: '#dfcfb3',
+    tag: 'Imprescindible',
+  },
+];

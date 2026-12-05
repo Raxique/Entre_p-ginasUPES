@@ -1,0 +1,272 @@
+@import './styles/storefront.css';
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 18px;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: #26334b;
+  font-family: 'DM Sans', sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c77991;
+  outline-offset: 3px;
+}
+::selection {
+  background: #f1d9e1;
+  color: #192c4d;
+}
+
+.app-shell .catalog-tools {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.7fr) repeat(3, minmax(135px, 1fr)) auto auto;
+  align-items: stretch;
+  gap: 10px;
+}
+.filter-dropdown {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid #e8dfe2;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fff, #fdfafb);
+  box-shadow: 0 3px 10px #44203308;
+}
+.filter-dropdown-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #a27e87;
+}
+.filter-button {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #25334d;
+  text-align: left;
+  font:
+    600 12px 'DM Sans',
+    sans-serif;
+  cursor: pointer;
+}
+.filter-button > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filter-chevron {
+  flex: none;
+  color: #ad7182;
+  font-size: 14px;
+  transition: transform 0.16s;
+}
+.filter-dropdown.is-open .filter-chevron {
+  transform: rotate(180deg);
+}
+.filter-options {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 3px;
+  max-height: min(330px, 55vh);
+  overflow-y: auto;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid #eee1e5;
+  border-radius: 12px;
+  box-shadow: 0 16px 38px #18264024;
+  scrollbar-width: thin;
+  scrollbar-color: #dabdc6 transparent;
+}
+.filter-options button {
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #596174;
+  text-align: left;
+  font:
+    500 11px 'DM Sans',
+    sans-serif;
+  cursor: pointer;
+}
+.filter-options button:hover,
+.filter-options button:focus-visible {
+  background: #faf0f3;
+  color: #70263c;
+  outline: none;
+}
+.filter-options button.is-selected {
+  background: #f3e4e9;
+  color: #70263c;
+  font-weight: 700;
+}
+.app-shell .catalog-tools .search-box {
+  min-width: 0;
+}
+.app-shell .menu-categories {
+  margin: 3px 0;
+  overflow: visible;
+}
+.app-shell .menu-categories summary::-webkit-details-marker {
+  display: none;
+}
+.app-shell .menu-categories summary::marker {
+  content: '';
+}
+.app-shell .menu-categories summary {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #f0e6e9;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.app-shell .menu-categories summary .menu-chevron {
+  margin-left: auto;
+  transition: transform 0.16s;
+}
+.app-shell .menu-categories[open] summary .menu-chevron {
+  transform: rotate(180deg);
+}
+.app-shell .category-list {
+  gap: 6px;
+  padding: 10px 8px 12px 36px;
+}
+.app-shell .category-list button {
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid #f0e8ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #596174;
+  font-size: 11px;
+}
+.added-book > div:last-child {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.added-book > div:last-child b {
+  color: #27334a;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.added-book small {
+  color: #777887;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.added-book strong {
+  color: #762b40;
+  font-size: 14px;
+}
+.dark-mode .filter-dropdown {
+  background: #202a3a;
+  border-color: #455066;
+}
+.dark-mode .filter-dropdown-label {
+  color: #cbd0da;
+}
+.dark-mode .filter-button {
+  color: #f3f1f4;
+}
+.dark-mode .filter-options {
+  background: #202a3a;
+  border-color: #455066;
+}
+.dark-mode .filter-options button {
+  color: #d6d8df;
+}
+.dark-mode .filter-options button:hover,
+.dark-mode .filter-options button.is-selected {
+  background: #45303c;
+  color: #ffe8ef;
+}
+.dark-mode .menu-categories summary {
+  background: #202a3a;
+  border-color: #455066;
+  color: #edf0f5;
+}
+.dark-mode .added-book > div:last-child b {
+  color: #f7f3f5;
+}
+.dark-mode .added-book small {
+  color: #cbd0da;
+}
+.dark-mode .added-book strong {
+  color: #f0bdcb;
+}
+@media (max-width: 1000px) {
+  .app-shell .catalog-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .app-shell .catalog-tools .search-box {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .catalog-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .app-shell .catalog-tools .search-box {
+    grid-column: 1/-1;
+  }
+  .catalog-tools .sort-select,
+  .catalog-tools .offers-toggle,
+  .catalog-tools .clear-filters {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .filter-dropdown {
+    min-height: 58px;
+  }
+  .filter-options {
+    max-height: 50vh;
+  }
+}
+@media (max-width: 430px) {
+  .app-shell .catalog-tools {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .filter-dropdown {
+    padding: 8px 10px;
+  }
+  .filter-button {
+    font-size: 11px;
+  }
+  .menu-categories summary {
+    min-height: 43px;
+  }
+}

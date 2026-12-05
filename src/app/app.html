@@ -1,0 +1,667 @@
+<div
+    class="app-shell"
+    [class.high-contrast]="highContrast()"
+    [class.reduce-motion]="reduceMotion()"
+    [class.dark-mode]="darkMode()"
+    (keydown.escape)="menuOpen.set(false); loginOpen.set(false); continueShopping(); closeQuickSearch()"
+    (keydown)="handleGlobalKeydown($event)"
+  >
+    <div class="sticky-shell">
+      <div class="announcement">
+        <span class="announcement-spark">✦</span> Un pequeño universo de historias te espera
+        <span class="announcement-spark">✦</span
+        ><span class="announcement-note">Envío gratis en compras mayores a $50</span>
+      </div>
+      <header class="topbar">
+        <button
+          class="brand-toggle"
+          type="button"
+          (click)="menuOpen.update((open) => !open)"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="site-menu"
+          [attr.aria-label]="menuOpen() ? 'Ocultar barra de navegaci&#243;n' : 'Mostrar barra de navegaci&#243;n'"
+        >
+          <img src="/heart-key-reference.jpeg" alt="" /><span class="brand-toggle-name"
+            ><b>ENTRE</b><em>P&#193;GINAS</em></span
+          >
+          @if (logoHintVisible()) {
+            <span class="logo-hint" role="status">Presiona aquí para abrir el menú</span>
+          }
+        </button>
+        <div class="welcome-greeting" aria-live="polite">
+          @if (sessionActive()) {
+            Bienvenido, <strong>{{ profileName() }}</strong>
+          } @else {
+            Bienvenido, <strong>querido lector</strong>
+          }
+        </div>
+        <div class="header-actions">
+          <button class="cart-trigger" (click)="cartOpen.set(true)" aria-label="Abrir carrito">
+            <span class="bag-icon">&#9823;</span><span>Mi carrito</span><b>{{ cartCount() }}</b>
+          </button>
+          @if (sessionActive()) {
+            <button class="header-login" (click)="openProfile()">{{ profileName() }}</button>
+          } @else {
+            <button class="header-login" (click)="loginOpen.set(true)">Inicio de sesión</button>
+          }
+        </div>
+      </header>
+    </div>
+
+    <div class="store-layout" [class.sidebar-collapsed]="!menuOpen()">
+      @if (menuOpen()) {<nav class="site-menu" id="site-menu" aria-label="Menú de la librería">
+            <div class="menu-heading">
+              <span>EXPLORA ENTRE PÁGINAS</span
+              ><button (click)="menuOpen.set(false)" aria-label="Cerrar menú">×</button>
+            </div>
+            <a class="menu-link" href="#inicio"
+              ><span class="menu-icon">⌂</span> Inicio</a
+            >
+            <details class="menu-categories">
+              <summary>
+                <span class="menu-icon">▦</span> Categorías <span class="menu-chevron">⌄</span>
+              </summary>
+              <div class="category-list">
+                <button
+                  [class.active-category]="selectedGenre() === 'Todos'"
+                  (click)="selectCategory('Todos')"
+                >
+                  Todos los géneros
+                </button>
+                @for (genre of genres.slice(1); track genre) {
+                  <button
+                    [class.active-category]="selectedGenre() === genre"
+                    (click)="selectCategory(genre)"
+                  >
+                    {{ genre }}
+                  </button>
+                }
+              </div>
+            </details>
+            <button class="menu-link" (click)="selectCatalog('favorites')">
+              <span class="menu-icon">♡</span> Favoritos
+              <span class="menu-count">{{ favoriteIds().length }}</span>
+            </button>
+            <button class="menu-link" (click)="selectCatalog('library')">
+              <span class="menu-icon">▤</span> Mi biblioteca
+              <span class="menu-count">{{ readingList().length }}</span>
+            </button>
+            <button class="menu-link" (click)="openProfile()">
+              <span class="menu-icon">◎</span> Cuenta
+              <span class="menu-user">{{ sessionActive() ? profileName() : 'Invitada' }}</span>
+            </button>
+            <button class="menu-link" (click)="openSettings()">
+              <span class="menu-icon">⚙</span> Ajustes
+            </button>
+            <div class="menu-divider"></div>
+            @if (sessionActive()) {
+              <button class="menu-link menu-logout" (click)="closeDemoSession()">
+                Cerrar sesi&#243;n de demo
+              </button>
+            }
+            <small class="menu-disclaimer"
+              >Tu perfil, favoritos y biblioteca se guardan solo en este dispositivo.</small
+            >
+          </nav>
+      }
+
+      <div class="store-content">
+      <main id="inicio">
+      <section class="hero" aria-label="Bienvenida a Entre páginas">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>✦</span> TU PRÓXIMA HISTORIA COMIENZA AQUÍ</div>
+          <h1>Libros para sentir,<br />soñar y <em>descubrir.</em></h1>
+          <p>
+            Historias que encuentran su camino hasta ti. Explora nuestra colección y déjate llevar
+            por cada página.
+          </p>
+          <a class="hero-cta" href="#catalogo">Explorar colección <span>→</span></a>
+          <div class="hero-note">
+            <div class="avatar-stack"><span>📚</span><span>💌</span><span>🌷</span></div>
+            <span>Un rincón para quienes<br />aman las historias.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Una selección de libros para descubrir">
+          <div class="sun-disc"></div>
+          <div class="hero-flower flower-one">✿</div>
+          <div class="hero-flower flower-two">✾</div>
+          <div class="hero-cover cover-left">
+            <img
+              [src]="coverUrl(books[3])"
+              [alt]="'Portada de ' + books[3].title"
+              (error)="$any($event.target).style.display = 'none'"
+            /><span class="cover-fallback">{{ books[3].title }}</span>
+          </div>
+          <div class="hero-cover cover-center">
+            <img
+              [src]="coverUrl(books[0])"
+              [alt]="'Portada de ' + books[0].title"
+              (error)="$any($event.target).style.display = 'none'"
+            /><span class="cover-fallback">{{ books[0].title }}</span>
+          </div>
+          <div class="hero-cover cover-right">
+            <img
+              [src]="coverUrl(books[2])"
+              [alt]="'Portada de ' + books[2].title"
+              (error)="$any($event.target).style.display = 'none'"
+            /><span class="cover-fallback">{{ books[2].title }}</span>
+          </div>
+          <div class="sparkle sparkle-a">✦</div>
+          <div class="sparkle sparkle-b">✧</div>
+          <div class="quote-card">
+            “Las historias nos recuerdan <em>quiénes somos.”</em><small>UNA PÁGINA A LA VEZ</small>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span>UNA HISTORIA PARA CADA MOMENTO</span><span>Desliza para descubrir ↓</span>
+        </div>
+      </section>
+      <section class="bestsellers-section" aria-labelledby="bestsellers-title">
+        <div class="bestsellers-heading">
+          <div>
+            <div class="eyebrow"><span>✦</span> SELECCIÓN DE LA LIBRERÍA</div>
+            <h1 id="bestsellers-title">Cinco historias que <em>se quedan.</em></h1>
+            <p>
+              Los títulos que más nos gusta recomendar, elegidos para acompañar tus próximos
+              capítulos.
+            </p>
+          </div>
+          <a class="text-link" href="#catalogo">Descubrir más libros <span>→</span></a>
+        </div>
+        <div class="bestseller-grid">
+          @for (book of bestsellers(); track book.id) {
+            <article class="bestseller-card">
+              <div class="bestseller-cover" [style.--cover-accent]="book.accent">
+                <img
+                  [src]="coverUrl(book)"
+                  [alt]="'Portada de ' + book.title"
+                  (error)="$any($event.target).style.display = 'none'"
+                /><span class="cover-fallback"
+                  >{{ book.title }}<small>{{ book.author }}</small></span
+                ><span class="bestseller-ribbon">MÁS VENDIDO</span
+                ><button
+                  class="favorite-button"
+                  [class.is-favorite]="isFavorite(book)"
+                  [attr.aria-label]="
+                    isFavorite(book) ? 'Quitar de favoritos' : 'Añadir a favoritos'
+                  "
+                  (click)="toggleFavorite(book)"
+                >
+                  {{ isFavorite(book) ? '♥' : '♡' }}
+                </button>
+              </div>
+              <div class="bestseller-info">
+                <span>{{ book.genre }}</span>
+                <h2>{{ book.title }}</h2>
+                <p>{{ book.author }}</p>
+                <div class="bestseller-bottom">
+                  <b>{{ formatPrice(finalPrice(book)) }}</b><button
+                    (click)="addToCart(book)"
+                    [attr.aria-label]="'Añadir ' + book.title + ' al carrito'"
+                  >
+                    Añadir <span>＋</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+        <a class="mobile-catalog-link" href="#catalogo">Ver el catálogo completo <span>→</span></a>
+      </section>
+
+      <app-scripture-carousel
+        [verse]="currentVerse()"
+        [index]="activeVerseIndex() + 1"
+        [total]="verses.length"
+        (paused)="versePaused.set($event)"
+        (previous)="previousVerse()"
+        (next)="nextVerse()"
+      ></app-scripture-carousel>
+
+      <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span>✦</span> NUESTRA LIBRERÍA</div>
+            <h2 id="catalog-title">
+              @if (catalogMode() === 'favorites') {
+                Tus <em>favoritos.</em>
+              } @else if (catalogMode() === 'library') {
+                Tu biblioteca <em>personal.</em>
+              } @else {
+                Encuentra tu próxima <em>lectura.</em>
+              }
+            </h2>
+            <p>Una colección elegida con amor, para acompañarte en cada capítulo.</p>
+            @if (catalogMode() !== 'all') {
+              <button class="back-catalog" (click)="selectCatalog('all')">
+                &larr; Volver al catálogo completo
+              </button>
+            }
+          </div>
+          <span class="catalog-total">{{ filteredBooks().length }} títulos</span>
+        </div>
+        <app-book-filters
+          [search]="search()"
+          [genre]="selectedGenre()"
+          [author]="selectedAuthor()"
+          [sort]="sortBy()"
+          [offers]="offersOnly()"
+          [genres]="genres"
+          [authors]="authors"
+          [hasFilters]="hasActiveFilters()"
+          (searchChange)="setSearch($event)"
+          (genreChange)="setGenre($event)"
+          (authorChange)="setAuthor($event)"
+          (sortChange)="setSort($event)"
+          (offersChange)="setOffersOnly($event)"
+          (clear)="resetFilters()"
+        ></app-book-filters>
+        @if (catalogMode() === 'library' && readingList().length) {
+          <div class="library-status-filter">
+            <span>Organiza tu lectura desde cada libro:</span
+            ><span class="status-key">◦ Por leer</span><span class="status-key">◦ Leyendo</span
+            ><span class="status-key">◦ Leído</span>
+          </div>
+        }
+        <div class="book-grid" id="libros">
+          @for (book of visibleBooks(); track book.id) {
+            <app-book-card
+              [book]="book"
+              [favorite]="isFavorite(book)"
+              [catalogMode]="catalogMode()"
+              [readingStatus]="readingStatus(book.id)"
+              (favoriteToggle)="toggleFavorite($event)"
+              (showDetails)="selectedBook.set($event)"
+              (addToCart)="addToCart($event)"
+              (statusChange)="setReadingStatus($event.id, $event.status)"
+              (removeFromLibrary)="removeFromLibrary($event)"
+            ></app-book-card>
+          } @empty {
+            <div class="empty-results">
+              <span>☾</span>
+              @if (catalogMode() === 'favorites') {
+                <h3>Aún no guardas favoritos</h3>
+                <p>Guarda una historia con el corazón para encontrarla aquí.</p>
+                <button (click)="selectCatalog('all')">Explorar libros</button>
+              } @else if (catalogMode() === 'library') {
+                <h3>Tu biblioteca empieza con una historia</h3>
+                <p>Añade libros desde sus detalles y organiza lo que quieres leer.</p>
+                <button (click)="selectCatalog('all')">Explorar libros</button>
+              } @else {
+                <h3>No encontramos esa historia</h3>
+                <p>Prueba con otro título, autor o género.</p>
+                <button (click)="resetFilters()">Ver todos los libros</button>
+              }
+            </div>
+          }
+        </div>
+        @if (filteredBooks().length > pageSize) {
+          <nav class="pagination" aria-label="Paginación de libros">
+            <span class="page-status">Página {{ currentPage() }} de {{ totalPages() }}</span>
+            <div class="page-controls">
+              <button
+                class="page-arrow"
+                [disabled]="currentPage() === 1"
+                (click)="setPage(currentPage() - 1)"
+                aria-label="Página anterior"
+              >
+                ←
+              </button>
+              @for (page of pageNumbers(); track page) {
+                <button
+                  class="page-number"
+                  [class.active]="currentPage() === page"
+                  (click)="setPage(page)"
+                  [attr.aria-label]="'Ir a la página ' + page"
+                  [attr.aria-current]="currentPage() === page ? 'page' : null"
+                >
+                  {{ page }}
+                </button>
+              }
+              <button
+                class="page-arrow"
+                [disabled]="currentPage() === totalPages()"
+                (click)="setPage(currentPage() + 1)"
+                aria-label="Página siguiente"
+              >
+                →
+              </button>
+            </div>
+            <span class="page-count"
+              >Mostrando {{ visibleBooks().length }} de {{ filteredBooks().length }}</span
+            >
+          </nav>
+        }
+      </section>
+
+      <section class="about-section" id="sobre-nosotros">
+        <div class="about-mark" aria-label="Emblema corazón y llave">
+          <img src="/heart-key-reference.jpeg" alt="" />
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">MÁS QUE UNA LIBRERÍA</div>
+          <h2>Hay historias que se quedan <em>contigo.</em></h2>
+          <p>
+            Entre páginas nació para hacer del descubrimiento un pequeño ritual. Reunimos novelas,
+            clásicos y nuevas voces para que encuentres ese libro que llega justo cuando lo
+            necesitas. Elige una historia, hazle espacio y deja que te acompañe.
+          </p>
+          <a href="#catalogo" class="about-link">Encuentra tu próxima historia <span>→</span></a>
+        </div>
+        <div class="social-card">
+          <span class="eyebrow">SIGAMOS LA CONVERSACIÓN</span>
+          <h3>Ideas, lecturas y nuevas páginas.</h3>
+          <p>Encuentra más inspiración en tus redes favoritas.</p>
+          <div class="social-links">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              >ig <span>Instagram ↗</span></a
+            ><a
+              href="https://www.tiktok.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok"
+              >♪ <span>TikTok ↗</span></a
+            ><a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              >f <span>Facebook ↗</span></a
+            >
+          </div>
+          <small>Enlaces a las plataformas; aún no son perfiles oficiales de la tienda.</small>
+        </div>
+      </section>
+    </main>
+
+      <footer>
+      <a class="brand-logo footer-logo" href="#inicio"
+        ><img
+          [src]="darkMode() ? '/entre-paginas-logo-dark.svg' : '/entre-paginas-logo.svg'"
+          alt="Entre páginas" /></a
+      ><span>Historias para encontrarse, una página a la vez. <b>✿</b></span
+      ><small>© 2026 Entre páginas · San Salvador</small>
+      </footer>
+      </div>
+    </div>
+
+    @if (profileOpen()) {
+      <div class="overlay" (click)="profileOpen.set(false)">
+        <section
+          class="preferences-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="profile-title"
+          (click)="$event.stopPropagation()"
+        >
+          <button class="close-button" (click)="profileOpen.set(false)" aria-label="Cerrar">
+            &#215;
+          </button>
+          <span class="eyebrow">TU ESPACIO DE LECTURA</span>
+          <div class="account-avatar">{{ profileName().slice(0, 1).toUpperCase() }}</div>
+          <h2 id="profile-title">Hola, {{ profileName() }}.</h2>
+          <p class="panel-description">
+            Perfil de demostraci&#243;n: tus datos se guardan solo en este dispositivo.
+          </p>
+          <label class="profile-field"
+            >Nombre para mostrar<input
+              [ngModel]="profileDraft()"
+              (ngModelChange)="profileDraft.set($event)"
+              maxlength="40"
+              placeholder="Tu nombre"
+          /></label>
+          <button class="panel-primary" (click)="saveProfile()">Guardar perfil</button>
+          <button class="panel-secondary" (click)="closeDemoSession(); profileOpen.set(false)">
+            Cerrar sesi&#243;n
+          </button>
+        </section>
+      </div>
+    }
+    @if (settingsOpen()) {
+      <app-settings-dialog
+        [darkMode]="darkMode()"
+        [highContrast]="highContrast()"
+        [reduceMotion]="reduceMotion()"
+        (close)="settingsOpen.set(false)"
+        (darkModeChange)="toggleDarkMode($event)"
+        (highContrastChange)="toggleHighContrast($event)"
+        (reduceMotionChange)="toggleReducedMotion($event)"
+      ></app-settings-dialog>
+    }
+
+    @if (selectedBook(); as book) {
+      <div class="overlay" (click)="selectedBook.set(null)">
+        <section
+          class="detail-modal"
+          role="dialog"
+          aria-modal="true"
+          [attr.aria-label]="book.title"
+          (click)="$event.stopPropagation()"
+        >
+          <button class="close-button" (click)="selectedBook.set(null)" aria-label="Cerrar">
+            ×
+          </button>
+          <div class="detail-cover" [style.--cover-accent]="book.accent">
+            <img
+              [src]="coverUrl(book)"
+              [alt]="'Portada de ' + book.title"
+              (error)="$any($event.target).style.display = 'none'"
+            /><span class="cover-fallback">{{ book.title }}</span>
+          </div>
+          <div class="detail-content">
+            <span class="book-genre">{{ book.genre }} · ★ {{ book.rating }}</span>
+            <h2>{{ book.title }}</h2>
+            <p class="detail-author">
+              Por <b>{{ book.author }}</b>
+            </p>
+            <div class="detail-price">
+              {{ formatPrice(finalPrice(book)) }}
+              @if (book.discount) {
+                <del>{{ formatPrice(book.price) }}</del><span class="sale-note"
+                  >Ahorra {{ book.discount }}%</span
+                >
+              }
+            </div>
+            <h3>Sobre este libro</h3>
+            @if (book.description) {
+              <p>{{ book.description }}</p>
+            } @else {
+              <p class="detail-unavailable">Sinopsis verificada pendiente para este título.</p>
+            }
+            <h3>Sobre el autor</h3>
+            @if (book.authorBio) {
+              <p>{{ book.authorBio }}</p>
+            } @else {
+              <p class="detail-unavailable">Biografía verificada pendiente para este autor.</p>
+            }
+            <div class="book-facts">
+              <span><small>PUBLICACIÓN</small>{{ book.year ?? 'Año no registrado' }}</span
+              ><span><small>PÁGINAS</small>{{ book.pages }}</span
+              ><span><small>ISBN</small>{{ book.isbn }}</span>
+            </div>
+            <div class="detail-actions">
+              <button
+                class="detail-save"
+                [class.is-favorite]="isFavorite(book)"
+                (click)="toggleFavorite(book)"
+              >
+                {{ isFavorite(book) ? '♥ En favoritos' : '♡ Guardar en favoritos' }}</button><button
+                class="detail-save"
+                [class.is-saved]="isInLibrary(book)"
+                (click)="addToLibrary(book)"
+              >
+                {{ isInLibrary(book) ? '✓ En mi biblioteca' : '▤ Añadir a mi biblioteca' }}
+              </button>
+            </div>
+            <button class="hero-cta detail-add" (click)="addToCart(book); selectedBook.set(null)">
+              Añadir al carrito <span>→</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    }
+
+    @if (cartNoticeBook(); as addedBook) {
+      <div class="overlay added-overlay" (click)="continueShopping()">
+        <section
+          class="added-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="added-title"
+          (click)="$event.stopPropagation()"
+        >
+          <button class="close-button" (click)="continueShopping()" aria-label="Cerrar">×</button
+          ><span class="added-icon">✓</span><span class="eyebrow">EN TU CARRITO</span>
+          <h2 id="added-title">¡Libro agregado al carrito!</h2>
+          <div class="added-book">
+            <div class="added-book-cover" [style.--cover-accent]="addedBook.accent">
+              <img
+                [src]="coverUrl(addedBook)"
+                [alt]="'Portada de ' + addedBook.title"
+                (error)="$any($event.target).style.display = 'none'"
+              /><span class="cover-fallback">{{ addedBook.title }}</span>
+            </div>
+            <div>
+              <b>{{ addedBook.title }}</b><small>{{ addedBook.author }}</small
+              ><strong>{{ formatPrice(finalPrice(addedBook)) }}</strong>
+            </div>
+          </div>
+          <p>Tu próxima lectura ya está guardada en tu selección.</p>
+          <div class="added-actions">
+            <button class="added-secondary" (click)="continueShopping()">Seguir explorando</button
+            ><button class="added-primary" (click)="goToCart()">
+              Ir al carrito <span>→</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    }
+    @if (cartOpen()) {
+      <div class="overlay cart-overlay" (click)="cartOpen.set(false)">
+        <aside
+          class="cart-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tu carrito"
+          (click)="$event.stopPropagation()"
+        >
+          <div class="drawer-heading">
+            <div>
+              <span class="eyebrow">TU SELECCIÓN</span>
+              <h2>
+                Mi carrito <span>({{ cartCount() }})</span>
+              </h2>
+            </div>
+            <button class="close-button" (click)="cartOpen.set(false)" aria-label="Cerrar carrito">
+              ×
+            </button>
+          </div>
+          @if (cartBooks().length) {
+            <div class="cart-items">
+              @for (item of cartBooks(); track item.book.id) {
+                <article class="cart-item">
+                  <div class="cart-thumb" [style.--cover-accent]="item.book.accent">
+                    <img
+                      [src]="coverUrl(item.book)"
+                      [alt]="'Portada de ' + item.book.title"
+                      (error)="$any($event.target).style.display = 'none'"
+                    /><span class="cover-fallback">{{ item.book.title }}</span>
+                  </div>
+                  <div class="cart-item-info">
+                    <h3>{{ item.book.title }}</h3>
+                    <p>{{ item.book.author }}</p>
+                    <b>{{ formatPrice(finalPrice(item.book)) }}</b>
+                    <div class="quantity-control">
+                      <button
+                        (click)="changeQuantity(item.book.id, -1)"
+                        aria-label="Reducir cantidad"
+                      >
+                        −</button
+                      ><span>{{ item.quantity }}</span
+                      ><button
+                        (click)="changeQuantity(item.book.id, 1)"
+                        aria-label="Aumentar cantidad"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    class="remove-button"
+                    (click)="removeFromCart(item.book.id)"
+                    [attr.aria-label]="'Eliminar ' + item.book.title"
+                  >
+                    ×
+                  </button>
+                </article>
+              }
+            </div>
+            <div class="cart-summary">
+              <div>
+                <span>Subtotal</span><b>{{ formatPrice(cartTotal()) }}</b>
+              </div>
+              <p>El envío se calcula al finalizar la compra.</p>
+              <button class="checkout-button" disabled>
+                Continuar con mi compra <span>→</span></button
+              ><small>Demo académica · Los pagos no están habilitados.</small>
+            </div>
+          } @else {
+            <div class="cart-empty">
+              <span>♡</span>
+              <h3>Tu próxima historia te espera</h3>
+              <p>Aún no has añadido ningún libro a tu carrito.</p>
+              <button (click)="cartOpen.set(false)">Explorar libros</button>
+            </div>
+          }
+        </aside>
+      </div>
+    }
+  @if (loginOpen()) {
+    <div class="overlay login-overlay" (click)="loginOpen.set(false)">
+    <section class="login-card" aria-labelledby="login-title" (click)="$event.stopPropagation()">
+      <button class="close-button" type="button" (click)="loginOpen.set(false)" aria-label="Cerrar inicio de sesión">×</button>
+      <div class="login-brand">
+        <img src="/heart-key-reference.jpeg" alt="" /><span class="brand-toggle-name"
+          ><b>ENTRE</b><em>P&#193;GINAS</em></span
+        >
+      </div>
+      <span class="eyebrow">TU RINCÓN DE LECTURA</span>
+      <h1 id="login-title">Bienvenido</h1>
+      <p>Inicia sesión para descubrir historias y guardar tus lecturas.</p>
+      <form (ngSubmit)="loginDemo()">
+        <label class="profile-field"
+          >Usuario<input
+            name="username"
+            autocomplete="username"
+            [ngModel]="loginUsername()"
+            (ngModelChange)="loginUsername.set($event)"
+            required
+        /></label>
+        <label class="profile-field"
+          >Contraseña<input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            [ngModel]="loginPassword()"
+            (ngModelChange)="loginPassword.set($event)"
+            required
+        /></label>
+        @if (loginError()) {
+          <p class="login-error" role="alert">
+            Escribe un usuario y una contraseña para continuar.
+          </p>
+        }
+        <button class="panel-primary" type="submit">Entrar a la librería <span>→</span></button>
+      </form>
+      <div class="demo-credentials">
+        <b>Acceso de demostración</b
+        ><span>Puedes ingresar cualquier usuario y contraseña para esta demostración.</span>
+      </div>
+    </section>
+    </div>
+  }
+</div>
